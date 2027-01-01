@@ -1,6 +1,7 @@
 # Posted prices and learning
 
-`PostedPrices` defines the market model and the learning problem faced by a pricing firm.
+`PostedPrices` defines the market model and the learning problem faced by a pricing firm in
+[*Stability of an Equilibrium for a Competitive Economy*](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7893541).
 The tables below link to declarations in the `PostedPrices` namespace.
 
 ## From individual asks to posted prices

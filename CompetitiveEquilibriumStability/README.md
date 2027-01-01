@@ -1,6 +1,6 @@
 # Stability of an Equilibrium for a Competitive Economy
 
-This library formalizes *Stability of an Equilibrium for a Competitive Economy* by
+This library formalizes [*Stability of an Equilibrium for a Competitive Economy*](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7893541) by
 Joshua S. Gans ⓡ Scott Duke Kominers, including the Online Appendix. The model and the main learning
 argument are in [PostedPrices](../PostedPrices/README.md).
 
