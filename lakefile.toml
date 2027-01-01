@@ -1,0 +1,40 @@
+name = "price-stability"
+version = "1.0.0"
+description = "Lean 4 formalization of Stability of an Equilibrium for a Competitive Economy"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["PostedPrices", "CompetitiveEquilibriumStability", "CompetitiveEquilibriumStabilityExamples",
+  "PostedPricesTest", "CompetitiveEquilibriumStabilityTest"]
+lintDriver = "batteries/runLinter"
+lintDriverArgs = ["PostedPrices", "CompetitiveEquilibriumStability", "CompetitiveEquilibriumStabilityExamples",
+  "PostedPricesTest", "CompetitiveEquilibriumStabilityTest"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+autoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+linter.style.longLine = true
+
+[[require]]
+name = "matheconlib"
+git = "https://github.com/matheconlib/matheconlib"
+rev = "9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e"
+
+# Market primitives and optimal pricing rules.
+[[lean_lib]]
+name = "PostedPrices"
+
+[[lean_lib]]
+name = "PostedPricesTest"
+
+# Joshua S. Gans ⓡ Scott Duke Kominers, "Stability of an Equilibrium for a Competitive Economy"
+[[lean_lib]]
+name = "CompetitiveEquilibriumStability"
+
+[[lean_lib]]
+name = "CompetitiveEquilibriumStabilityExamples"
+
+[[lean_lib]]
+name = "CompetitiveEquilibriumStabilityTest"

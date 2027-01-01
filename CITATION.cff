@@ -1,0 +1,23 @@
+# Copyright 2026 Joshua S. Gans and Scott Duke Kominers. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+cff-version: 1.2.0
+message: "Please cite the paper by Joshua S. Gans ⓡ Scott Duke Kominers and the commit of Price-Stability that you used."
+type: software
+title: "Price-Stability"
+repository-code: "https://github.com/scduko/Price-Stability"
+version: "1.0.0"
+authors:
+  - family-names: Gans
+    given-names: Joshua S.
+  - family-names: Kominers
+    given-names: Scott Duke
+license: Apache-2.0
+preferred-citation:
+  type: generic
+  title: "Stability of an Equilibrium for a Competitive Economy"
+  authors:
+    - family-names: Gans
+      given-names: Joshua S.
+    - family-names: Kominers
+      given-names: Scott Duke

@@ -1,0 +1,55 @@
+name: Lean
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      LEAN_NUM_THREADS: 2
+      AUDIT_JOBS: 2
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check copyright headers
+        run: scripts/check-headers.sh
+      - name: Reserve space for the Lean toolchain and proof checker
+        if: runner.environment == 'github-hosted'
+        run: |
+          # The fresh Ubuntu image includes an Android SDK unused by this Lean project.
+          df -h / /tmp
+          sudo rm -rf -- /usr/local/lib/android/sdk
+          df -h / /tmp
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+          mk_all-check: false
+      - name: Check roots and import boundaries
+        run: scripts/check_imports.sh
+      - name: Check documentation links
+        run: python3 scripts/links.py
+      - name: Build all project modules and tests
+        run: python3 .lake/packages/matheconlib/scripts/check-proof-integrity.py --root . --build-only
+      - name: Lint the Lean libraries
+        run: scripts/lint.sh
+      - name: Check compiled declarations and source examples
+        run: |
+          df -h / /tmp
+          python3 .lake/packages/matheconlib/scripts/check-proof-integrity.py \
+            --root . --audit-only --jobs "$AUDIT_JOBS" --report .lake/proof-integrity/report.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: proof-integrity
+          path: .lake/proof-integrity/report.json
+          if-no-files-found: ignore
