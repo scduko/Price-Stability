@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 # Price-Stability
 
-Lean 4 formalization of [*Stability of an Equilibrium for a Competitive Economy*](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7893541) by Joshua S. Gans ⓡ Scott Duke Kominers,
+Lean 4 formalization of [*Stability of an Equilibrium for a Competitive Economy*](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7893558) by Joshua S. Gans ⓡ Scott Duke Kominers,
 including the Online Appendix.
 It builds on [Mathlib](https://github.com/leanprover-community/mathlib4) and [MathEconLib](https://github.com/matheconlib/matheconlib).
 
